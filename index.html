@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Gupta Fabricator | Iron & Steel Experts</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS Library for scroll animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefefe;
+      color: #1f2937;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .navbar {
+      background: #0b2b26;
+      color: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+    .logo span {
+      color: #f5b042;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+      color: #f5b042;
+    }
+    .mobile-menu {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3c32 0%, #0f2a23 100%);
+      color: white;
+      padding: 5rem 0 6rem;
+    }
+    .hero .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .hero-content {
+      flex: 1;
+    }
+    .hero-content h2 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      margin: 1.5rem 0;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: #f5b042;
+      color: #1e3c32;
+    }
+    .btn-primary:hover {
+      background: #e09d2c;
+    }
+    .btn-outline-light {
+      border: 2px solid white;
+      color: white;
+      background: transparent;
+    }
+    .btn-outline-light:hover {
+      background: white;
+      color: #1e3c32;
+    }
+    .hero-image {
+      flex: 1;
+      text-align: center;
+    }
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 32px;
+      box-shadow: 0 25px 40px rgba(0,0,0,0.25);
+    }
+
+    .rate-sidebar {
+      background: #f9f7f3;
+      border-right: 4px solid #f5b042;
+      width: 280px;
+      position: fixed;
+      left: 0;
+      top: 20%;
+      z-index: 90;
+      padding: 1.2rem;
+      border-radius: 0 20px 20px 0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      background: rgba(255,255,245,0.95);
+    }
+    .rate-sidebar h3 {
+      font-size: 1.2rem;
+      border-left: 4px solid #f5b042;
+      padding-left: 10px;
+      margin-bottom: 1rem;
+    }
+    .rate-item {
+      margin: 1rem 0;
+      border-bottom: 1px dashed #ddd;
+      padding-bottom: 0.8rem;
+    }
+    .rate-label {
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .price {
+      font-weight: 800;
+      color: #0b2b26;
+    }
+    .positive {
+      color: #2b7a4b;
+    }
+    .negative {
+      color: #c54c3e;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 3rem;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 4px;
+      background: #f5b042;
+      margin: 12px auto 0;
+      border-radius: 4px;
+    }
+
+    .about-grid {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .about-text {
+      flex: 1;
+    }
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .about-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat h4 {
+      font-size: 2rem;
+      color: #f5b042;
+    }
+
+    .services-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .service-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+      flex: 1 1 220px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .service-card i {
+      font-size: 2.5rem;
+      color: #f5b042;
+      margin-bottom: 1rem;
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .testimonial-slider {
+      display: flex;
+      gap: 2rem;
+      overflow-x: auto;
+      padding: 1rem 0.5rem 2rem;
+    }
+    .testimonial {
+      min-width: 320px;
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      border-left: 5px solid #f5b042;
+    }
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .dashboard {
+      background: #f2f4f3;
+      border-radius: 48px;
+      padding: 2rem;
+    }
+    .dashboard-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 40px;
+    }
+    .tab-btn.active {
+      background: #f5b042;
+      color: #1e3c32;
+    }
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active-pane {
+      display: block;
+    }
+
+    .contact-form input, .contact-form textarea, .contact-form select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 28px;
+    }
+    .contact-form button {
+      background: #0b2b26;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      cursor: pointer;
+    }
+
+    .footer {
+      background: #0b2b26;
+      color: #ddd;
+      padding: 3rem 0 2rem;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .footer-copyright {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #2c4a42;
+    }
+
+    @media (max-width: 900px) {
+      .rate-sidebar {
+        display: none;
+      }
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu {
+        display: block;
+      }
+      .nav-links.active {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        background: #0b2b26;
+        padding: 1rem;
+        margin-top: 1rem;
+      }
+      .hero-content h2 {
+        font-size: 2.2rem;
+      }
+    }
+
+    .floating-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #25D366;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+
+<div class="rate-sidebar" id="rateSidebar">
+  <h3><i class="fas fa-chart-line"></i> Iron & Steel Rates</h3>
+  <div class="rate-item">
+    <div class="rate-label">Mild Steel (per kg)</div>
+    <div class="price" id="msPrice">₹ 72.50</div>
+    <div class="change positive" id="msChange">▲ +0.80%</div>
+  </div>
+  <div class="rate-item">
+    <div class="rate-label">Iron Rod (per kg)</div>
+    <div class="price" id="ironPrice">₹ 68.20</div>
+    <div class="change negative" id="ironChange">▼ -0.30%</div>
+  </div>
+  <div class="rate-item">
+    <div class="rate-label">Steel Plate (per kg)</div>
+    <div class="price" id="platePrice">₹ 84.90</div>
+    <div class="change positive" id="plateChange">▲ +1.2%</div>
+  </div>
+</div>
+
+<header class="navbar">
+  <div class="container nav-container">
+    <div class="logo">
+      <h1>Gupta <span>Fabricator</span></h1>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">What We Do</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="mobile-menu" id="mobileMenu"><i class="fas fa-bars"></i></div>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h2>Precision Iron & Steel Fabrication</h2>
+      <p>Gates • Grills • Hosts • Railings • Custom industrial builds. Quality & strength guaranteed.</p>
+      <div class="btn-group">
+        <a href="#dashboard" class="btn btn-primary">Get Custom Quote</a>
+        <a href="#contact" class="btn btn-outline-light">Contact Expert</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://placehold.co/600x400/1e3c32/ffffff?text=Premium+Steel+Gates" alt="Steel fabrication">
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="section-title" style="text-align:left;">Who We Are</h2>
+        <p><strong>Gupta Fabricator</strong> is a trusted name in metal fabrication, delivering robust iron and steel solutions for residential, commercial, and industrial projects.</p>
+        <p>Our workshop specializes in custom-made grill designs, secure gates, heavy-duty hosts, railings, and structural steel components.</p>
+        <div class="about-stats">
+          <div class="stat"><h4>500+</h4><p>Projects</p></div>
+          <div class="stat"><h4>200+</h4><p>Happy Clients</p></div>
+          <div class="stat"><h4>24/7</h4><p>Support</p></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <img src="https://placehold.co/500x400/2c5a4e/ffffff?text=Workshop" style="border-radius: 32px;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2 class="section-title">What We Do</h2>
+    <div class="services-grid">
+      <div class="service-card"><i class="fas fa-door-open"></i><h3>Gates & Grills</h3><p>Modern & classic designs</p></div>
+      <div class="service-card"><i class="fas fa-cogs"></i><h3>Heavy Hosts</h3><p>Industrial material handling</p></div>
+      <div class="service-card"><i class="fas fa-tools"></i><h3>Custom Fabrication</h3><p>Railings & structures</p></div>
+      <div class="service-card"><i class="fas fa-fire-extinguisher"></i><h3>Safety Structures</h3><p>Fire escapes & grills</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="container">
+    <h2 class="section-title">Client Testimonials</h2>
+    <div class="testimonial-slider">
+      <div class="testimonial"><p>"Excellent gate design and timely delivery!"</p><div class="client">- Ramesh S.</div></div>
+      <div class="testimonial"><p>"Perfect custom grills for my balcony. Highly recommended."</p><div class="client">- Anita Verma</div></div>
+      <div class="testimonial"><p>"Best fabricators in the city. Quality work!"</p><div class="client">- Suresh Mehta</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard">
+  <div class="container">
+    <div class="dashboard">
+      <h2 class="section-title">Customer Dashboard</h2>
+      <div class="dashboard-tabs">
+        <button class="tab-btn active" data-tab="contactors">📞 Contact & Contractors</button>
+        <button class="tab-btn" data-tab="aboutus">🏭 About Us</button>
+        <button class="tab-btn" data-tab="customize">⚙️ Customize Order</button>
+      </div>
+      <div class="tab-pane active-pane" id="contactors-tab">
+        <h3>Connect With Us</h3>
+        <p><i class="fas fa-phone-alt"></i> <strong>Mr. Raj Gupta:</strong> +91 98765 43210</p>
+        <p><i class="fas fa-envelope"></i> <strong>Email:</strong> contact@guptafabricator.com</p>
+        <p><i class="fas fa-clock"></i> <strong>Hours:</strong> Mon-Sat: 9AM - 7PM</p>
+      </div>
+      <div class="tab-pane" id="aboutus-tab">
+        <h3>Our Legacy</h3>
+        <p>Founded in 2002, we are leading steel fabricators with 35+ skilled workers. GST compliant with proper invoicing.</p>
+      </div>
+      <div class="tab-pane" id="customize-tab">
+        <h3>Customize Your Product</h3>
+        <form id="customOrderForm" class="contact-form">
+          <input type="text" placeholder="Your Name" id="custName">
+          <input type="email" placeholder="Email">
+          <input type="tel" placeholder="Phone">
+          <select>
+            <option>Gate / Grill</option>
+            <option>Host / Crane</option>
+            <option>Steel Railing</option>
+          </select>
+          <textarea rows="3" placeholder="Describe your requirements..."></textarea>
+          <button type="submit">Submit Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Get In Touch</h2>
+    <div style="display: flex; flex-wrap:wrap; gap: 2rem;">
+      <div style="flex: 1; background: #fff; padding: 2rem; border-radius: 32px;">
+        <h3>Visit Our Workshop</h3>
+        <p>B-45, Industrial Area, Phase 2, Delhi-NCR - 110034</p>
+        <h3>Call / WhatsApp</h3>
+        <p>+91 98765 43210</p>
+        <p><strong>GST Included on all invoices</strong></p>
+      </div>
+      <div style="flex: 1; background: #fff; padding: 2rem; border-radius: 32px;">
+        <form id="directContactForm" class="contact-form">
+          <input type="text" placeholder="Your Name">
+          <input type="email" placeholder="Your Email">
+          <textarea rows="3" placeholder="Your message..."></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><h3>Gupta Fabricator</h3><p>Strength & Precision since 2002</p></div>
+    <div><h4>Quick Links</h4><p><a href="#home" style="color:#ddd;">Home</a> | <a href="#services" style="color:#ddd;">Services</a></p></div>
+    <div><h4>Legal</h4><p>GST: 07AAACR1234F1Z</p></div>
+  </div>
+  <div class="footer-copyright">© 2025 Gupta Fabricator — Iron & Steel Solutions</div>
+</footer>
+
+<a href="https://wa.me/919876543210" class="floating-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+
+  // Mobile menu
+  const mobileMenu = document.getElementById('mobileMenu');
+  const navLinks2 = document.getElementById('navLinks');
+  mobileMenu.addEventListener('click', () => {
+    navLinks2.classList.toggle('active');
+  });
+
+  // Update steel rates dynamically
+  function updateRates() {
+    const msPrice = (72.5 + (Math.random() * 1.5 - 0.75)).toFixed(2);
+    const ironPrice = (68.2 + (Math.random() * 1.2 - 0.6)).toFixed(2);
+    const platePrice = (84.9 + (Math.random() * 1.8 - 0.9)).toFixed(2);
+    document.getElementById('msPrice').innerHTML = ₹ ${msPrice};
+    document.getElementById('ironPrice').innerHTML = ₹ ${ironPrice};
+    document.getElementById('platePrice').innerHTML = ₹ ${platePrice};
+  }
+  setInterval(updateRates, 120000);
+
+  // Dashboard tabs
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panes = document.querySelectorAll('.tab-pane');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.getAttribute('data-tab');
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      panes.forEach(pane => pane.classList.remove('active-pane'));
+      document.getElementById(${tabId}-tab).classList.add('active-pane');
+    });
+  });
+
+  // Form submissions
+  document.getElementById('customOrderForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Thank you! We will contact you within 2 hours.');
+    e.target.reset();
+  });
+  document.getElementById('directContactForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Message sent! We will reply soon.');
+    e.target.reset();
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Gupta Fabricator | Iron & Steel Experts</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS Library for scroll animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefefe;
+      color: #1f2937;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .navbar {
+      background: #0b2b26;
+      color: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+    .logo span {
+      color: #f5b042;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+      color: #f5b042;
+    }
+    .mobile-menu {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3c32 0%, #0f2a23 100%);
+      color: white;
+      padding: 5rem 0 6rem;
+    }
+    .hero .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .hero-content {
+      flex: 1;
+    }
+    .hero-content h2 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      margin: 1.5rem 0;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: #f5b042;
+      color: #1e3c32;
+    }
+    .btn-primary:hover {
+      background: #e09d2c;
+    }
+    .btn-outline-light {
+      border: 2px solid white;
+      color: white;
+      background: transparent;
+    }
+    .btn-outline-light:hover {
+      background: white;
+      color: #1e3c32;
+    }
+    .hero-image {
+      flex: 1;
+      text-align: center;
+    }
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 32px;
+      box-shadow: 0 25px 40px rgba(0,0,0,0.25);
+    }
+
+    .rate-sidebar {
+      background: #f9f7f3;
+      border-right: 4px solid #f5b042;
+      width: 280px;
+      position: fixed;
+      left: 0;
+      top: 20%;
+      z-index: 90;
+      padding: 1.2rem;
+      border-radius: 0 20px 20px 0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      background: rgba(255,255,245,0.95);
+    }
+    .rate-sidebar h3 {
+      font-size: 1.2rem;
+      border-left: 4px solid #f5b042;
+      padding-left: 10px;
+      margin-bottom: 1rem;
+    }
+    .rate-item {
+      margin: 1rem 0;
+      border-bottom: 1px dashed #ddd;
+      padding-bottom: 0.8rem;
+    }
+    .rate-label {
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .price {
+      font-weight: 800;
+      color: #0b2b26;
+    }
+    .positive {
+      color: #2b7a4b;
+    }
+    .negative {
+      color: #c54c3e;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 3rem;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 4px;
+      background: #f5b042;
+      margin: 12px auto 0;
+      border-radius: 4px;
+    }
+
+    .about-grid {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .about-text {
+      flex: 1;
+    }
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .about-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat h4 {
+      font-size: 2rem;
+      color: #f5b042;
+    }
+
+    .services-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .service-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+      flex: 1 1 220px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .service-card i {
+      font-size: 2.5rem;
+      color: #f5b042;
+      margin-bottom: 1rem;
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .testimonial-slider {
+      display: flex;
+      gap: 2rem;
+      overflow-x: auto;
+      padding: 1rem 0.5rem 2rem;
+    }
+    .testimonial {
+      min-width: 320px;
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      border-left: 5px solid #f5b042;
+    }
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .dashboard {
+      background: #f2f4f3;
+      border-radius: 48px;
+      padding: 2rem;
+    }
+    .dashboard-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 40px;
+    }
+    .tab-btn.active {
+      background: #f5b042;
+      color: #1e3c32;
+    }
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active-pane {
+      display: block;
+    }
+
+    .contact-form input, .contact-form textarea, .contact-form select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 28px;
+    }
+    .contact-form button {
+      background: #0b2b26;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      cursor: pointer;
+    }
+
+    .footer {
+      background: #0b2b26;
+      color: #ddd;
+      padding: 3rem 0 2rem;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .footer-copyright {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #2c4a42;
+    }
+
+    @media (max-width: 900px) {
+      .rate-sidebar {
+        display: none;
+      }
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu {
+        display: block;
+      }
+      .nav-links.active {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        background: #0b2b26;
+        padding: 1rem;
+        margin-top: 1rem;
+      }
+      .hero-content h2 {
+        font-size: 2.2rem;
+      }
+    }
+
+    .floating-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #25D366;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+
+<div class="rate-sidebar" id="rateSidebar">
+  <h3><i class="fas fa-chart-line"></i> Iron & Steel Rates</h3>
+  <div class="rate-item">
+    <div class="rate-label">Mild Steel (per kg)</div>
+    <div class="price" id="msPrice">₹ 72.50</div>
+    <div class="change positive" id="msChange">▲ +0.80%</div>
+  </div>
+  <div class="rate-item">
+    <div class="rate-label">Iron Rod (per kg)</div>
+    <div class="price" id="ironPrice">₹ 68.20</div>
+    <div class="change negative" id="ironChange">▼ -0.30%</div>
+  </div>
+  <div class="rate-item">
+    <div class="rate-label">Steel Plate (per kg)</div>
+    <div class="price" id="platePrice">₹ 84.90</div>
+    <div class="change positive" id="plateChange">▲ +1.2%</div>
+  </div>
+</div>
+
+<header class="navbar">
+  <div class="container nav-container">
+    <div class="logo">
+      <h1>Gupta <span>Fabricator</span></h1>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">What We Do</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="mobile-menu" id="mobileMenu"><i class="fas fa-bars"></i></div>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h2>Precision Iron & Steel Fabrication</h2>
+      <p>Gates • Grills • Hosts • Railings • Custom industrial builds. Quality & strength guaranteed.</p>
+      <div class="btn-group">
+        <a href="#dashboard" class="btn btn-primary">Get Custom Quote</a>
+        <a href="#contact" class="btn btn-outline-light">Contact Expert</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://placehold.co/600x400/1e3c32/ffffff?text=Premium+Steel+Gates" alt="Steel fabrication">
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="section-title" style="text-align:left;">Who We Are</h2>
+        <p><strong>Gupta Fabricator</strong> is a trusted name in metal fabrication, delivering robust iron and steel solutions for residential, commercial, and industrial projects.</p>
+        <p>Our workshop specializes in custom-made grill designs, secure gates, heavy-duty hosts, railings, and structural steel components.</p>
+        <div class="about-stats">
+          <div class="stat"><h4>500+</h4><p>Projects</p></div>
+          <div class="stat"><h4>200+</h4><p>Happy Clients</p></div>
+          <div class="stat"><h4>24/7</h4><p>Support</p></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <img src="https://placehold.co/500x400/2c5a4e/ffffff?text=Workshop" style="border-radius: 32px;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2 class="section-title">What We Do</h2>
+    <div class="services-grid">
+      <div class="service-card"><i class="fas fa-door-open"></i><h3>Gates & Grills</h3><p>Modern & classic designs</p></div>
+      <div class="service-card"><i class="fas fa-cogs"></i><h3>Heavy Hosts</h3><p>Industrial material handling</p></div>
+      <div class="service-card"><i class="fas fa-tools"></i><h3>Custom Fabrication</h3><p>Railings & structures</p></div>
+      <div class="service-card"><i class="fas fa-fire-extinguisher"></i><h3>Safety Structures</h3><p>Fire escapes & grills</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="container">
+    <h2 class="section-title">Client Testimonials</h2>
+    <div class="testimonial-slider">
+      <div class="testimonial"><p>"Excellent gate design and timely delivery!"</p><div class="client">- Ramesh S.</div></div>
+      <div class="testimonial"><p>"Perfect custom grills for my balcony. Highly recommended."</p><div class="client">- Anita Verma</div></div>
+      <div class="testimonial"><p>"Best fabricators in the city. Quality work!"</p><div class="client">- Suresh Mehta</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard">
+  <div class="container">
+    <div class="dashboard">
+      <h2 class="section-title">Customer Dashboard</h2>
+      <div class="dashboard-tabs">
+        <button class="tab-btn active" data-tab="contactors">📞 Contact & Contractors</button>
+        <button class="tab-btn" data-tab="aboutus">🏭 About Us</button>
+        <button class="tab-btn" data-tab="customize">⚙️ Customize Order</button>
+      </div>
+      <div class="tab-pane active-pane" id="contactors-tab">
+        <h3>Connect With Us</h3>
+        <p><i class="fas fa-phone-alt"></i> <strong>Mr. Raj Gupta:</strong> +91 98765 43210</p>
+        <p><i class="fas fa-envelope"></i> <strong>Email:</strong> contact@guptafabricator.com</p>
+        <p><i class="fas fa-clock"></i> <strong>Hours:</strong> Mon-Sat: 9AM - 7PM</p>
+      </div>
+      <div class="tab-pane" id="aboutus-tab">
+        <h3>Our Legacy</h3>
+        <p>Founded in 2002, we are leading steel fabricators with 35+ skilled workers. GST compliant with proper invoicing.</p>
+      </div>
+      <div class="tab-pane" id="customize-tab">
+        <h3>Customize Your Product</h3>
+        <form id="customOrderForm" class="contact-form">
+          <input type="text" placeholder="Your Name" id="custName">
+          <input type="email" placeholder="Email">
+          <input type="tel" placeholder="Phone">
+          <select>
+            <option>Gate / Grill</option>
+            <option>Host / Crane</option>
+            <option>Steel Railing</option>
+          </select>
+          <textarea rows="3" placeholder="Describe your requirements..."></textarea>
+          <button type="submit">Submit Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Get In Touch</h2>
+    <div style="display: flex; flex-wrap:wrap; gap: 2rem;">
+      <div style="flex: 1; background: #fff; padding: 2rem; border-radius: 32px;">
+        <h3>Visit Our Workshop</h3>
+        <p>B-45, Industrial Area, Phase 2, Delhi-NCR - 110034</p>
+        <h3>Call / WhatsApp</h3>
+        <p>+91 98765 43210</p>
+        <p><strong>GST Included on all invoices</strong></p>
+      </div>
+      <div style="flex: 1; background: #fff; padding: 2rem; border-radius: 32px;">
+        <form id="directContactForm" class="contact-form">
+          <input type="text" placeholder="Your Name">
+          <input type="email" placeholder="Your Email">
+          <textarea rows="3" placeholder="Your message..."></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><h3>Gupta Fabricator</h3><p>Strength & Precision since 2002</p></div>
+    <div><h4>Quick Links</h4><p><a href="#home" style="color:#ddd;">Home</a> | <a href="#services" style="color:#ddd;">Services</a></p></div>
+    <div><h4>Legal</h4><p>GST: 07AAACR1234F1Z</p></div>
+  </div>
+  <div class="footer-copyright">© 2025 Gupta Fabricator — Iron & Steel Solutions</div>
+</footer>
+
+<a href="https://wa.me/919876543210" class="floating-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+
+  // Mobile menu
+  const mobileMenu = document.getElementById('mobileMenu');
+  const navLinks2 = document.getElementById('navLinks');
+  mobileMenu.addEventListener('click', () => {
+    navLinks2.classList.toggle('active');
+  });
+
+  // Update steel rates dynamically
+  function updateRates() {
+    const msPrice = (72.5 + (Math.random() * 1.5 - 0.75)).toFixed(2);
+    const ironPrice = (68.2 + (Math.random() * 1.2 - 0.6)).toFixed(2);
+    const platePrice = (84.9 + (Math.random() * 1.8 - 0.9)).toFixed(2);
+    document.getElementById('msPrice').innerHTML = ₹ ${msPrice};
+    document.getElementById('ironPrice').innerHTML = ₹ ${ironPrice};
+    document.getElementById('platePrice').innerHTML = ₹ ${platePrice};
+  }
+  setInterval(updateRates, 120000);
+
+  // Dashboard tabs
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panes = document.querySelectorAll('.tab-pane');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.getAttribute('data-tab');
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      panes.forEach(pane => pane.classList.remove('active-pane'));
+      document.getElementById(${tabId}-tab).classList.add('active-pane');
+    });
+  });
+
+  // Form submissions
+  document.getElementById('customOrderForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Thank you! We will contact you within 2 hours.');
+    e.target.reset();
+  });
+  document.getElementById('directContactForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Message sent! We will reply soon.');
+    e.target.reset();
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
